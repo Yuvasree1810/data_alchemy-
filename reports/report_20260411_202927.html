@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ETL Pipeline Report</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      padding: 30px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2C3E50, #3498db);
+      color: white;
+      padding: 36px 40px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    .header h1 { font-size: 28px; margin-bottom: 6px; }
+    .header p  { opacity: 0.85; font-size: 14px; }
+
+    /* Metric cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 4px solid #3498db;
+    }
+    .card.green  { border-top-color: #2ecc71; }
+    .card.red    { border-top-color: #e74c3c; }
+    .card.orange { border-top-color: #f39c12; }
+    .card.purple { border-top-color: #9b59b6; }
+    .card-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+    .card-label {
+      font-size: 12px;
+      color: #7f8c8d;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section */
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .section h2 {
+      font-size: 18px;
+      color: #2c3e50;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #2C3E50;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #ecf0f1;
+    }
+    tr:nth-child(even) td { background: #f8f9fa; }
+    tr:hover td { background: #eaf4fb; }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-red    { background:#fde8e8; color:#c0392b; }
+    .badge-green  { background:#e8f8f0; color:#1e8449; }
+    .badge-orange { background:#fef5e7; color:#d68910; }
+
+    /* Chart images */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 20px;
+    }
+    .chart-card {
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .chart-card h3 {
+      font-size: 14px;
+      color: #7f8c8d;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    /* Insights */
+    .insight {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .insight.info    { background: #eaf4fb; border-left: 4px solid #3498db; }
+    .insight.warning { background: #fef9e7; border-left: 4px solid #f39c12; }
+    .insight.danger  { background: #fde8e8; border-left: 4px solid #e74c3c; }
+    .insight.success { background: #e8f8f0; border-left: 4px solid #2ecc71; }
+    .insight-icon { font-size: 18px; }
+    .insight-text { font-size: 13px; line-height: 1.6; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #95a5a6;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>AI-Powered ETL Pipeline Report</h1>
+    <p>Generated: 2026-04-11 20:29:27 &nbsp;|&nbsp;
+       Pipeline Version: 1.0.0 &nbsp;|&nbsp;
+       Data Source: CSV</p>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-value">24</div>
+      <div class="card-label">Total Rows</div>
+    </div>
+    <div class="card green">
+      <div class="card-value">22</div>
+      <div class="card-label">Clean Rows</div>
+    </div>
+    <div class="card red">
+      <div class="card-value">2</div>
+      <div class="card-label">Anomalies</div>
+    </div>
+    <div class="card orange">
+      <div class="card-value">8.33%</div>
+      <div class="card-label">Anomaly Rate</div>
+    </div>
+    <div class="card purple">
+      <div class="card-value">0</div>
+      <div class="card-label">Missing Filled</div>
+    </div>
+  </div>
+
+  <!-- Insights -->
+  <div class="section">
+    <h2>Automated Insights</h2>
+    
+    <div class="insight danger">
+      <span class="insight-icon">🚨</span>
+      <span class="insight-text">High anomaly rate: 8.33% of records flagged. Investigate data source quality — possible sensor malfunction or data pipeline issue upstream.</span>
+    </div>
+    
+    <div class="insight warning">
+      <span class="insight-icon">📊</span>
+      <span class="insight-text">Column 'temperature_2m' shows high variability (coefficient of variation = 269.9%). This may indicate inconsistent sensor readings or mixed data sources.</span>
+    </div>
+    
+    <div class="insight info">
+      <span class="insight-icon">📈</span>
+      <span class="insight-text">Column 'temperature_2m' is skewed right (positive) (skewness=4.88). Consider log transformation before using this feature in ML models.</span>
+    </div>
+    
+    <div class="insight success">
+      <span class="insight-icon">✅</span>
+      <span class="insight-text">No missing values found in the dataset.</span>
+    </div>
+    
+    <div class="insight info">
+      <span class="insight-icon">💾</span>
+      <span class="insight-text">22 clean records saved to output. 2 anomalous records quarantined for review.</span>
+    </div>
+    
+  </div>
+
+  <!-- Anomalous Rows Table -->
+  
+  <div class="section">
+    <h2>Flagged / Anomalous Records</h2>
+    <table>
+      <thead>
+        <tr>
+          
+          <th>timestamp</th>
+          
+          <th>temperature_2m</th>
+          
+          <th>relative_humidity_2m</th>
+          
+          <th>wind_speed_10m</th>
+          
+          <th>city</th>
+          
+          <th>Score</th>
+          <th>Reason</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          
+          <td>2024-01-01 12:00:00</td>
+          
+          <td>999.0</td>
+          
+          <td>55</td>
+          
+          <td>18.1</td>
+          
+          <td>Chennai</td>
+          
+          <td>0.3333</td>
+          <td>temperature_2m(Z+IQR)</td>
+          <td>
+            <span class="badge badge-red">Anomaly</span>
+          </td>
+        </tr>
+        
+        <tr>
+          
+          <td>2024-01-01 20:00:00</td>
+          
+          <td>73.1565</td>
+          
+          <td>72</td>
+          
+          <td>11.8</td>
+          
+          <td>Chennai</td>
+          
+          <td>0.1667</td>
+          <td>temperature_2m(IQR)</td>
+          <td>
+            <span class="badge badge-red">Anomaly</span>
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+
+  <!-- Transformation Report -->
+  <div class="section">
+    <h2>Transformation Steps Taken</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Detail</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>schema_validation</strong></td>
+          <td>PASSED</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dtype_conversion</strong></td>
+          <td>timestamp → datetime64, 0 NaT values</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>dtype_conversion</strong></td>
+          <td>Numeric cols converted: ['temperature_2m', 'relative_humidity_2m', 'wind_speed_10m']</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>remove_duplicates</strong></td>
+          <td>No duplicates found</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>missing_values</strong></td>
+          <td>temperature_2m: filled 1 NaN with mean=73.1565</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>range_validation</strong></td>
+          <td>temperature_2m: 2 rows flagged (outside [-90.0, 60.0])</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+        <tr>
+          <td><strong>audit_columns</strong></td>
+          <td>Added: processed_at, pipeline_version</td>
+          <td>2026-04-11 14:59:06</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Statistics Table -->
+  <div class="section">
+    <h2>Column Statistics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Mean</th>
+          <th>Std Dev</th>
+          <th>Min</th>
+          <th>Max</th>
+          <th>Missing</th>
+          <th>Anomalies</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+        <tr>
+          <td><strong>temperature_2m</strong></td>
+          <td>73.157</td>
+          <td>197.428</td>
+          <td>26.100</td>
+          <td>999.000</td>
+          <td>0</td>
+          <td>
+            
+            <span class="badge badge-red">2</span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td><strong>relative_humidity_2m</strong></td>
+          <td>68.917</td>
+          <td>10.914</td>
+          <td>51.000</td>
+          <td>84.000</td>
+          <td>0</td>
+          <td>
+            
+            <span class="badge badge-red">2</span>
+            
+          </td>
+        </tr>
+        
+        <tr>
+          <td><strong>wind_speed_10m</strong></td>
+          <td>12.879</td>
+          <td>4.337</td>
+          <td>6.900</td>
+          <td>20.100</td>
+          <td>0</td>
+          <td>
+            
+            <span class="badge badge-red">2</span>
+            
+          </td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Charts -->
+  <div class="section">
+    <h2>Visualizations</h2>
+    <div class="chart-grid">
+      
+      <div class="chart-card">
+        <h3>Time Series with Anomaly Overlay</h3>
+        <img src="C:\Users\admin\Desktop\smart_etl_pipeline\charts\time_series.png" alt="Time Series with Anomaly Overlay"/>
+      </div>
+      
+      <div class="chart-card">
+        <h3>Correlation Heatmap</h3>
+        <img src="C:\Users\admin\Desktop\smart_etl_pipeline\charts\correlation_heatmap.png" alt="Correlation Heatmap"/>
+      </div>
+      
+      <div class="chart-card">
+        <h3>Feature Distributions</h3>
+        <img src="C:\Users\admin\Desktop\smart_etl_pipeline\charts\distributions.png" alt="Feature Distributions"/>
+      </div>
+      
+      <div class="chart-card">
+        <h3>Summary Statistics Table</h3>
+        <img src="C:\Users\admin\Desktop\smart_etl_pipeline\charts\summary_table.png" alt="Summary Statistics Table"/>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    AI-Powered Smart ETL Pipeline &nbsp;|&nbsp;
+    Built by a 3rd-year B.Tech AI &amp; DS Student &nbsp;|&nbsp;
+    2026-04-11 20:29:27
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ETL Pipeline Report</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #2c3e50;
+      padding: 30px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #2C3E50, #3498db);
+      color: white;
+      padding: 36px 40px;
+      border-radius: 12px;
+      margin-bottom: 28px;
+    }
+    .header h1 { font-size: 28px; margin-bottom: 6px; }
+    .header p  { opacity: 0.85; font-size: 14px; }
+
+    /* Metric cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      border-top: 4px solid #3498db;
+    }
+    .card.green  { border-top-color: #2ecc71; }
+    .card.red    { border-top-color: #e74c3c; }
+    .card.orange { border-top-color: #f39c12; }
+    .card.purple { border-top-color: #9b59b6; }
+    .card-value {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2c3e50;
+    }
+    .card-label {
+      font-size: 12px;
+      color: #7f8c8d;
+      margin-top: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section */
+    .section {
+      background: white;
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .section h2 {
+      font-size: 18px;
+      color: #2c3e50;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #ecf0f1;
+    }
+
+    /* Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      background: #2C3E50;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #ecf0f1;
+    }
+    tr:nth-child(even) td { background: #f8f9fa; }
+    tr:hover td { background: #eaf4fb; }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .badge-red    { background:#fde8e8; color:#c0392b; }
+    .badge-green  { background:#e8f8f0; color:#1e8449; }
+    .badge-orange { background:#fef5e7; color:#d68910; }
+
+    /* Chart images */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+      gap: 20px;
+    }
+    .chart-card {
+      background: white;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .chart-card h3 {
+      font-size: 14px;
+      color: #7f8c8d;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .chart-card img {
+      width: 100%;
+      border-radius: 6px;
+    }
+
+    /* Insights */
+    .insight {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+    }
+    .insight.info    { background: #eaf4fb; border-left: 4px solid #3498db; }
+    .insight.warning { background: #fef9e7; border-left: 4px solid #f39c12; }
+    .insight.danger  { background: #fde8e8; border-left: 4px solid #e74c3c; }
+    .insight.success { background: #e8f8f0; border-left: 4px solid #2ecc71; }
+    .insight-icon { font-size: 18px; }
+    .insight-text { font-size: 13px; line-height: 1.6; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #95a5a6;
+      padding: 20px 0;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>AI-Powered ETL Pipeline Report</h1>
+    <p>Generated: {{ generated_at }} &nbsp;|&nbsp;
+       Pipeline Version: {{ pipeline_version }} &nbsp;|&nbsp;
+       Data Source: {{ data_source }}</p>
+  </div>
+
+  <!-- Metric Cards -->
+  <div class="cards">
+    <div class="card">
+      <div class="card-value">{{ summary.total_rows }}</div>
+      <div class="card-label">Total Rows</div>
+    </div>
+    <div class="card green">
+      <div class="card-value">{{ summary.clean_rows }}</div>
+      <div class="card-label">Clean Rows</div>
+    </div>
+    <div class="card red">
+      <div class="card-value">{{ summary.total_anomalies }}</div>
+      <div class="card-label">Anomalies</div>
+    </div>
+    <div class="card orange">
+      <div class="card-value">{{ summary.anomaly_rate_pct }}%</div>
+      <div class="card-label">Anomaly Rate</div>
+    </div>
+    <div class="card purple">
+      <div class="card-value">{{ summary.missing_filled }}</div>
+      <div class="card-label">Missing Filled</div>
+    </div>
+  </div>
+
+  <!-- Insights -->
+  <div class="section">
+    <h2>Automated Insights</h2>
+    {% for insight in insights %}
+    <div class="insight {{ insight.level }}">
+      <span class="insight-icon">{{ insight.icon }}</span>
+      <span class="insight-text">{{ insight.message }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- Anomalous Rows Table -->
+  {% if anomalous_rows %}
+  <div class="section">
+    <h2>Flagged / Anomalous Records</h2>
+    <table>
+      <thead>
+        <tr>
+          {% for col in anomaly_cols %}
+          <th>{{ col }}</th>
+          {% endfor %}
+          <th>Score</th>
+          <th>Reason</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in anomalous_rows %}
+        <tr>
+          {% for col in anomaly_cols %}
+          <td>{{ row[col] }}</td>
+          {% endfor %}
+          <td>{{ row.anomaly_score }}</td>
+          <td>{{ row.anomaly_reason }}</td>
+          <td>
+            <span class="badge badge-red">Anomaly</span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  <!-- Transformation Report -->
+  <div class="section">
+    <h2>Transformation Steps Taken</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Step</th>
+          <th>Detail</th>
+          <th>Timestamp</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in transform_report %}
+        <tr>
+          <td><strong>{{ row.step }}</strong></td>
+          <td>{{ row.detail }}</td>
+          <td>{{ row.timestamp }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Statistics Table -->
+  <div class="section">
+    <h2>Column Statistics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Column</th>
+          <th>Mean</th>
+          <th>Std Dev</th>
+          <th>Min</th>
+          <th>Max</th>
+          <th>Missing</th>
+          <th>Anomalies</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in col_stats %}
+        <tr>
+          <td><strong>{{ row.column }}</strong></td>
+          <td>{{ row.mean }}</td>
+          <td>{{ row.std }}</td>
+          <td>{{ row.min }}</td>
+          <td>{{ row.max }}</td>
+          <td>{{ row.missing }}</td>
+          <td>
+            {% if row.anomalies > 0 %}
+            <span class="badge badge-red">{{ row.anomalies }}</span>
+            {% else %}
+            <span class="badge badge-green">0</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Charts -->
+  <div class="section">
+    <h2>Visualizations</h2>
+    <div class="chart-grid">
+      {% for chart in charts %}
+      <div class="chart-card">
+        <h3>{{ chart.title }}</h3>
+        <img src="{{ chart.path }}" alt="{{ chart.title }}"/>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    AI-Powered Smart ETL Pipeline &nbsp;|&nbsp;
+    Built by a 3rd-year B.Tech AI &amp; DS Student &nbsp;|&nbsp;
+    {{ generated_at }}
+  </div>
+
+</div>
+</body>
+</html>

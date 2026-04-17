@@ -1,0 +1,12 @@
+timestamp,total_cases,total_deaths,total_recovered,new_cases,new_deaths,new_recovered,country,is_valid,flagged_reason,processed_at,pipeline_version,anomaly_score,is_anomaly,anomaly_reason
+2023-01-01,44680046,530707,0,44680046,530707,0,india,False,"new_cases out of range [-14756096.43, 19674795.24]; new_deaths out of range [-175229.43, 233639.24]",2026-04-12 13:40:59.087821,1.0.0,0.3333,True,new_cases(Z+IQR); new_deaths(Z+IQR)
+2023-01-10,44681610,530722,0,1564,15,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2023-01-20,44683005,530730,0,2825,23,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2023-01-30,44684009,530740,0,3654,33,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2022-12-22,44677902,530690,0,163,9,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.0833,True,new_deaths(IQR)
+2023-02-01,44684248,530741,0,4375,36,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2023-02-10,44683862,530750,0,0,9,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.0833,True,new_deaths(IQR)
+2023-02-11,44685219,530750,0,1357,0,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.0833,True,new_cases(IQR)
+2023-02-20,44686358,530761,0,2011,20,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2023-03-01,44688105,530772,0,3018,22,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.1667,True,new_cases(IQR); new_deaths(IQR)
+2023-03-09,44690738,530779,0,440,3,0,india,True,,2026-04-12 13:40:59.087821,1.0.0,0.0833,True,new_cases(IQR)

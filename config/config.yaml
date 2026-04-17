@@ -1,0 +1,58 @@
+# ─── API Configuration ────────────────────────────────────────────
+api:
+  base_url: "https://api.open-meteo.com/v1/forecast"
+  params:
+    latitude: 13.08
+    longitude: 80.27
+    hourly: "temperature_2m,relative_humidity_2m,wind_speed_10m"
+    forecast_days: 1
+
+# ─── Database Configuration ───────────────────────────────────────
+database:
+  url: "postgresql://etl_user:etl_pass@localhost:5432/etl_db"
+  table_name: "weather_data"
+
+# ─── Anomaly Detection ────────────────────────────────────────────
+anomaly:
+  z_score_threshold: 3.0
+  iqr_multiplier: 1.5
+
+# ─── Transformation Rules ─────────────────────────────────────────
+transform:
+  # Columns that must exist — pipeline aborts if any are missing
+  required_columns:
+    - timestamp
+    - temperature_2m
+    - relative_humidity_2m
+    - wind_speed_10m
+
+  # Valid ranges for each numeric column
+  # Rows outside these ranges are flagged (not deleted)
+  valid_ranges:
+    temperature_2m:
+      min: -90.0
+      max: 60.0
+    relative_humidity_2m:
+      min: 0.0
+      max: 100.0
+    wind_speed_10m:
+      min: 0.0
+      max: 200.0
+
+  # How to fill missing values for each column
+  # Options: "mean", "median", "mode", "forward_fill", "drop"
+  fill_strategy:
+    temperature_2m: "mean"
+    relative_humidity_2m: "median"
+    wind_speed_10m: "median"
+
+# ─── Pipeline Settings ────────────────────────────────────────────
+pipeline:
+  batch_size: 100
+  schedule_interval_minutes: 60
+  output_csv_path: "data/processed_output.csv"
+
+# ─── Logging ──────────────────────────────────────────────────────
+logging:
+  level: "INFO"
+  log_file: "logs/pipeline.log"
